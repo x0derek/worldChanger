@@ -1,0 +1,10 @@
+name: worldChanger
+version: '${version}'
+
+main: x0derek.worldChanger.WorldChanger
+api-version: '1.21'
+load: POSTWORLD
+
+commands:
+  world:
+    description: World management command
