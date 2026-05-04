@@ -1,4 +1,5 @@
 package x0derek.worldChanger.subcommands;
+import org.bukkit.WorldCreator;
 import x0derek.worldChanger.SubCommand;
 
 import org.bukkit.Bukkit;
@@ -24,7 +25,17 @@ public class DeleteSubCommand implements SubCommand {
         }
         World defaultWorld = Bukkit.getWorld("world");
         world.getPlayers().forEach(p -> p.teleport(defaultWorld.getSpawnLocation()));
+        World nether = Bukkit.getWorld(args[0] + "_nether");
+        if (nether != null) {
+            nether.getPlayers().forEach(p -> p.teleport(defaultWorld.getSpawnLocation()));
+        }
+        World the_end = Bukkit.getWorld(args[0] + "_the_end");
+        if (the_end != null) {
+            the_end.getPlayers().forEach(p -> p.teleport(defaultWorld.getSpawnLocation()));
+        }
         Bukkit.unloadWorld(world, false);
+        Bukkit.unloadWorld(args[0] + "_nether", false);
+        Bukkit.unloadWorld(args[0] + "_the_end", false);
         player.sendMessage(ChatColor.GREEN + "Deleted world " + args[0]);
         return;
     }

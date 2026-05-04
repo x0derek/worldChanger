@@ -24,6 +24,12 @@ public class CreateSubCommand implements SubCommand {
             player.sendMessage(ChatColor.RED + "Failed to create world!");
             return;
         }
+        new WorldCreator(args[0] + "_nether")
+                .environment(World.Environment.NETHER)
+                .createWorld();
+        new WorldCreator(args[0] + "_the_end")
+                .environment(World.Environment.THE_END)
+                .createWorld();
         player.teleport(world.getSpawnLocation());
         player.sendMessage(ChatColor.GREEN + "Teleported to world " + world.getName());
         return;
