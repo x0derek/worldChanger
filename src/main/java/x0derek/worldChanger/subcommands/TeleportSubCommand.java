@@ -15,7 +15,7 @@ public class TeleportSubCommand implements SubCommand {
         }
         World world = Bukkit.getWorld(args[0]);
         if (world == null){
-            player.sendMessage(ChatColor.RED + "World not found!");
+            player.sendMessage(ChatColor.RED + "World " + args[0] + " not found!");
             return;
         }
         player.teleport(world.getSpawnLocation());

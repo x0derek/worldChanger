@@ -44,7 +44,7 @@ public class WorldCommand implements CommandExecutor, TabCompleter {
                 new DeleteSubCommand().execute(player, Arrays.copyOfRange(args, 1, args.length));
                 break;
             default:
-                player.sendMessage(ChatColor.RED + "Unknown subcommand! Usage: /world <create|tp|list> <name>");
+                player.sendMessage(ChatColor.RED + "Unknown subcommand! Usage: /world <create/tp/list> <name>");
                 break;
         }
         return true;

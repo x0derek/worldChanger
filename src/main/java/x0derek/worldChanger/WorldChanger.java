@@ -11,9 +11,4 @@ public final class WorldChanger extends JavaPlugin {
         Objects.requireNonNull(getCommand("world")).setExecutor(new WorldCommand());
         Objects.requireNonNull(getCommand("world")).setTabCompleter(new WorldCommand());
     }
-
-    @Override
-    public void onDisable() {
-        // Plugin shutdown logic
-    }
 }
